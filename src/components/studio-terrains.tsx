@@ -62,6 +62,7 @@ const terrains: Terrain[] = [
   {
     label: "Créateurs",
     projects: [
+      { slug: "scharo-bali", client: "Scharo · Vlog Bali", src: "/realisations/scharo-bali.jpg" },
       { slug: "ethan-prosper-singapour", client: "Ethan Prosper · Vlog Singapour", src: "/realisations/ethan-prosper-singapour.jpg" },
       { slug: "ethan-prosper", client: "Ethan Prosper · Vlog Bali", src: "/realisations/ethan-prosper.jpg" },
       { slug: "mg-chapelon", client: "MG Chapelon", src: "/realisations/mg-chapelon.jpg" },

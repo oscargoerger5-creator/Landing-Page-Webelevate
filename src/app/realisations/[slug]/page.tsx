@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   ExpandingGallery,
   PhotoCarousel,
@@ -143,6 +143,17 @@ export default async function RealisationPage({
               </span>
             ))}
           </div>
+          {r.siteUrl && (
+            <a
+              href={r.siteUrl}
+              target="_blank"
+              rel="noopener"
+              className="group/site mt-6 inline-flex items-center gap-1.5 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-700"
+            >
+              Voir le site en ligne
+              <ArrowUpRight className="size-4 transition-transform group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5" />
+            </a>
+          )}
         </header>
 
         {/* Visuel principal : vidéo, capture du site, image, mockup, logo ou nom */}
@@ -240,7 +251,8 @@ export default async function RealisationPage({
         </div>
 
         {/* Galerie photos : carrousel à flèches pour les grandes séries
-            (plus de 8), accordéon dès 4 photos, sinon grille simple */}
+            (plus de 8), accordéon dès 4 photos, sinon grille simple.
+            Captures de site : toujours en grille, l'accordéon les rognerait */}
         {r.gallery && r.gallery.length > 8 ? (
           <div className="mt-14">
             <PhotoCarousel images={r.gallery} client={r.client} />
@@ -251,7 +263,7 @@ export default async function RealisationPage({
               En images
             </h2>
             <div className="mt-5">
-              {r.gallery.length >= 4 ? (
+              {r.gallery.length >= 4 && !r.screen ? (
                 <ExpandingGallery images={r.gallery} client={r.client} />
               ) : (
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

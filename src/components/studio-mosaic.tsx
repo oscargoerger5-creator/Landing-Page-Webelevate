@@ -23,6 +23,7 @@ type MosaicItem = {
 const mosaic: MosaicItem[] = [
   { client: "Fynn · Porsche Spyder RS", slug: "fynn-porsche", aspect: "aspect-[2/3]", images: ["/realisations/fynn-10.jpg", "/realisations/fynn-12.jpg", "/realisations/fynn-2.jpg"] },
   { client: "Dachser", slug: "dachser", aspect: "aspect-[3/2]", images: ["/realisations/dachser.jpg"] },
+  { client: "Scharo · Vlog Bali", slug: "scharo-bali", aspect: "aspect-video", images: ["/realisations/scharo-bali.jpg"] },
   { client: "Ethan Prosper · Vlog Singapour", slug: "ethan-prosper-singapour", aspect: "aspect-video", images: ["/realisations/ethan-prosper-singapour.jpg"] },
   { client: "Ethan Prosper · Vlog Bali", slug: "ethan-prosper", aspect: "aspect-video", images: ["/realisations/ethan-prosper.jpg"] },
   { client: "SaaS Summit", slug: "saas-summit", aspect: "aspect-[2/3]", images: ["/realisations/saas-summit-7.jpg", "/realisations/saas-summit-3.jpg", "/realisations/saas-summit-5.jpg"] },
@@ -149,7 +150,7 @@ export function StudioMosaic() {
     slug: m.slug,
     aspect: m.aspect,
   }));
-  const rows = [flat.slice(0, 10), flat.slice(10, 21), flat.slice(21, 31)];
+  const rows = [flat.slice(0, 11), flat.slice(11, 22), flat.slice(22)];
   // Les rangées haut/bas ont des images plus grandes : à durée égale elles
   // paraissent traîner. On raccourcit leur durée pour retrouver la vivacité
   // de la rangée du milieu (qui reste la référence, inchangée).

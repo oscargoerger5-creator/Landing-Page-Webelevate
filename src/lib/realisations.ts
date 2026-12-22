@@ -2,8 +2,8 @@
 // - `image` : visuel de la carte et de la page détail (à déposer dans
 //   public/realisations/, ex. "/realisations/cg-poissonnerie.jpg").
 // - `stats` : chiffres mis en avant en gros sur la page détail.
-// - Les projets non validés (Énergies Solution, AHB site) ou en cours
-//   (Cuisina) ne figurent pas ici : les ajouter une fois validés.
+// - Les projets non validés (Énergies Solution, AHB site) ne figurent pas
+//   ici : les ajouter une fois validés.
 
 export type RealisationCategory =
   | "site-internet"
@@ -44,6 +44,8 @@ export type Realisation = {
   videoSound?: boolean; // la vidéo héro a une piste audio (son au clic)
   // Capture du site livré, affichée dans un mockup navigateur (carte + héro).
   screen?: { src: string; url: string };
+  // Lien « Voir le site en ligne » sur la page détail (site publié uniquement).
+  siteUrl?: string;
   // Page détail : galerie photos affichée après le récit (accordéon si 4
   // photos ou plus, sinon grille simple).
   gallery?: string[];
@@ -59,6 +61,32 @@ export type Realisation = {
 
 export const realisationsList: Realisation[] = [
   // ------------------------------- SITES ---------------------------------
+  {
+    slug: "cuisina-creations",
+    tags: ["Refonte de site", "Design sur-mesure", "Référencement local"],
+    client: "Cuisina Créations",
+    category: "site-internet",
+    screen: {
+      src: "/realisations/site-cuisina.jpg",
+      url: "cuisina-creations.fr",
+    },
+    siteUrl: "https://cuisina-creations.fr",
+    gallery: [
+      "/realisations/cuisina-1.jpg",
+      "/realisations/cuisina-2.jpg",
+      "/realisations/cuisina-3.jpg",
+      "/realisations/cuisina-4.jpg",
+    ],
+    title: "Un site à la hauteur de leur showroom",
+    summary:
+      "Refonte complète du site de Cuisina Créations, cuisiniste haut de gamme près de Strasbourg depuis 1967 : design sombre et élégant, projets en grand format.",
+    context:
+      "Fondée en 1967 place Kléber à Strasbourg et installée à Wiwersheim, Cuisina Créations conçoit des cuisines et des intérieurs sur mesure, signés Poggenpohl et LEICHT. Son ancien site WordPress ne reflétait plus ce niveau d'exigence et ne montrait pas toute l'étendue du métier : salles de bain, dressings, portes intérieures, biens locatifs, espaces professionnels. Arnaud Batt, son gérant, voulait un site à l'image de son showroom.",
+    solution:
+      "Nous avons tout reconstruit sur-mesure, dans une charte sombre et taupe qui laisse la place aux photos. Chaque univers a sa page, chaque projet sa fiche en grand format avec sa commune et ses matériaux, et les réels Instagram s'intègrent directement au site. Côté référencement, nous avons travaillé la structure, les données locales et les articles de conseil, puis redirigé les anciennes adresses vers les nouvelles pages.",
+    results:
+      "Un site en ligne sur cuisina-creations.fr, rapide et élégant, qui raconte près de soixante ans de savoir-faire et mène naturellement à la prise de rendez-vous au showroom. Webelevate en assure désormais la maintenance et les évolutions.",
+  },
   {
     slug: "cg-poissonnerie",
     tags: ["Site vitrine", "Avis clients", "Référencement local"],
@@ -768,6 +796,24 @@ export const realisationsList: Realisation[] = [
       "Une vidéo publiée sur sa chaîne avec une image professionnelle, à découvrir ci-dessous.",
   },
   {
+    slug: "scharo-bali",
+    tags: ["Vlog YouTube", "Tournage", "Drone", "Étalonnage"],
+    client: "Scharo",
+    category: "video",
+    image: "/realisations/scharo-bali.jpg",
+    youtube: "893odKNcjIQ",
+    youtubeTitle: "Le vlog YouTube",
+    title: "Life as a 23 Year Old Millionaire Trader in Bali",
+    summary:
+      "Tournage et étalonnage du vlog de Scharo à Bali : le quotidien d'un trader crypto de 23 ans, filmé au plus près, avec images drone et colorgrading.",
+    context:
+      "Scharo, trader crypto et créateur de contenu, voulait montrer sur YouTube à quoi ressemblent vraiment ses journées à Bali. Après des vidéos centrées sur le trading, il lui fallait un vlog immersif, avec une image à la hauteur du décor.",
+    solution:
+      "Nous l'avons suivi sur place, caméra à l'épaule et drone en l'air, des sessions de trading aux soirées. Nous avons ensuite étalonné la vidéo plan par plan, près de 200 au total, pour garder une image cohérente entre le plein soleil, les intérieurs et la nuit.",
+    results:
+      "Un premier épisode de 18 minutes publié sur sa chaîne YouTube, à découvrir ci-dessous.",
+  },
+  {
     slug: "ethan-prosper-singapour",
     tags: ["Vlog YouTube", "Cadrage", "Étalonnage"],
     client: "Ethan Prosper",
@@ -883,6 +929,8 @@ export const realisationsList: Realisation[] = [
 // Ordre de mise en avant : les projets les plus forts d'abord (vue « Tous »
 // et carrousel de l'accueil). Les slugs absents gardent l'ordre du tableau.
 export const featuredOrder = [
+  "scharo-bali",
+  "cuisina-creations",
   "ethan-prosper-singapour",
   "dachser",
   "cuisine-schmidt",

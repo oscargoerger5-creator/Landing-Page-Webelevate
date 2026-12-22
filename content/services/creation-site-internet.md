@@ -6,7 +6,7 @@ description: "Webelevate crée des sites vitrines et e-commerce sur-mesure à St
 answer: "Webelevate, agence web à Strasbourg, conçoit des sites internet sur-mesure (vitrine, e-commerce, landing page) livrés en 21 jours en moyenne. Studio photo/vidéo et développement sous le même toit : votre site est construit avec vos vrais visuels. Site vitrine à partir de 2 000 € TTC, e-commerce à partir de 3 000 € TTC."
 datePublished: 2026-09-27
 dateModified: 2026-09-27
-realisations: [f-comme-fermeture, bs-traiteur, naawah]
+realisations: [cuisina-creations, f-comme-fermeture, bs-traiteur, naawah]
 related: [/agence-web-strasbourg, /blog/prix-site-internet, /services/photographe-entreprise]
 prices:
   - label: "Site vitrine sur-mesure"

@@ -102,7 +102,11 @@ export function RealisationsGallery() {
                         src={item.image}
                         alt={item.title}
                         className={`h-full w-full object-cover transition duration-300 group-hover:scale-105 ${
-                          item.image.includes("/site-") ? "object-top" : ""
+                          item.image.includes("/site-")
+                            ? "object-top"
+                            : item.image.includes("scharo-bali")
+                              ? "object-left" // garde « BALI » entier
+                              : ""
                         }`}
                       />
                     ) : (
